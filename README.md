@@ -68,3 +68,14 @@ Logiciel permanent de gestion financière de la communauté (page `/caisse/`). F
 - Sauvegarde : instantané interne hebdomadaire automatique (cron), téléchargement / restauration JSON (un instantané de sécurité est pris avant toute restauration), plus l'historique Time Travel de D1 (30 jours)
 
 **Mise en service** : `npm install`, puis `npx wrangler deploy` (la base D1 est créée automatiquement). Au premier accès à `/caisse/`, créez le compte administrateur. En local : `npx wrangler dev`.
+
+## Ma Boussole — organiseur personnel
+
+Page `/boussole/` (fichier unique `public/boussole/index.html`, sans dépendance, fonctionne aussi hors connexion une fois chargée). Quatre espaces :
+
+- **Mes objectifs** : court, moyen et long terme ; ajout, modification, suppression, case « atteint », barre de progression par horizon, interrupteur pour masquer les objectifs atteints
+- **Liste de courses** : ajout rapide (article, quantité, rayon), rayon deviné automatiquement (« riz » → Épicerie), articles regroupés par rayon, cases à cocher barrées, « Vider les articles cochés », « Tout décocher », « Tout réinitialiser »
+- **Dépenses** : montant, description, catégorie (Logement, Transport, Alimentation, Loisirs, Santé, Autre) et date ; total filtré par mois et par catégorie, répartition par catégorie, historique jour par jour
+- **Dettes** : je dois / on me doit ; montant initial, reste dû, taux annuel, mensualité, échéance ; remboursement rapide, historique des paiements, mensualités restantes et intérêts estimés ; résumé global (reste, déjà remboursé, pourcentage)
+
+Données dans le `localStorage` du navigateur (clé `ma-boussole:v1`). Des exemples s'affichent au premier lancement (bouton « Effacer les exemples »). Réglages : devise (GNF par défaut), recharger les exemples, copier / restaurer une sauvegarde, tout effacer. Chaque suppression peut être annulée pendant quelques secondes.
